@@ -13,7 +13,7 @@ export default function About() {
     const split = new SplitType("#aboutText", { type: "chars" });
 
     gsap.to(split.chars, {
-      color: "#ffffff", // final color
+      color: "#f472b6", // final color
       stagger: 1, // delay between letters
       ease: "none",
       scrollTrigger: {
@@ -46,11 +46,11 @@ export default function About() {
         <div className="flex flex-col md:flex-row w-full gap-10 items-center">
           {/* Image */}
           <div className="flex justify-center">
-            <div className="relative w-60 h-60 rounded-2xl overflow-hidden border border-purple-500/50">
+            <div className="relative w-60 h-60  overflow-hidden ">
               <img
                 src={profile}
                 alt="About"
-                className="w-full h-full object-cover"
+                className="border-4 rounded-3xl border-purple-500 w-full h-full object-cover"
               />
             </div>
           </div>
@@ -58,7 +58,7 @@ export default function About() {
           {/* Animated text */}
           <p
             id="aboutText"
-            className="text-gray-400 w-full text-xl text-justify font-medium"
+            className="text-purple-700 w-full text-xl text-justify font-medium"
           >
             I’m Khushbul Alam, a frontend developer passionate about creating visually stunning, responsive, and user-friendly web applications. With a strong foundation in React, Tailwind CSS, and modern animation libraries, I blend creativity with clean code to deliver immersive digital experiences. I believe every detail matters — from smooth transitions to intuitive layouts — and I’m committed to building web solutions that make an impact.
           </p>

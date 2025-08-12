@@ -4,6 +4,14 @@ import { useRef, useEffect, useState } from "react";
 export default function Achievements() {
   const achievements = [
     {
+      img: "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754988722/IMG_20250812_144948_jhlfr2.jpg",
+      title: "Freedom Remembrance IT Quiz Competition, JnUITS",
+      description:
+        "Achieved 1st Place in the Freedom Remembrance IT Quiz Competition organized by JnUITS, showcasing exceptional technical knowledge, accuracy.",
+      number: 50,
+      suffix: "1st Place,",
+    },
+    {
       img: "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754969068/FB_IMG_1754968661134_ie5fkc.jpg",
       title: "JnU Intra University IT QUIZ COMPETITION",
       description:
@@ -11,14 +19,6 @@ export default function Achievements() {
       number: 1,
       suffix: "2nd RUNNER-UP, ",
     },
-    {
-      img: "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754988722/IMG_20250812_144948_jhlfr2.jpg",
-      title: "Freedom Remembrance IT Quiz Competition, JnUITS",
-      description:
-        "Achieved 1st Place in the Freedom Remembrance IT Quiz Competition organized by JnUITS, showcasing exceptional technical knowledge, accuracy.",
-      number: 50,
-      suffix: "1st Place,",
-    }
     
   ];
 

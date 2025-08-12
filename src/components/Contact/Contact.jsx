@@ -18,7 +18,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative py-24 text-white overflow-hidden">
+    <section id="contact" className="relative py-24 text-white overflow-hidden">
       {/* Background Orbs */}
       <motion.div
         initial={{ opacity: 0, y: -50 }}
