@@ -1,56 +1,39 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+// src/components/About/About.jsx
+import React, { useEffect } from "react";
 import profile from "../../assets/profile.jpg";
-
-// Component for scroll-synced letter-by-letter animation
-const ScrollSyncedText = ({ text }) => {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["0.8 1", "0.2 0"], // start reveal when 80% in view
-  });
-
-  // Brightness change from dim to bright
-  const color = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["rgba(255,255,255,0.4)", "rgba(255,255,255,1)"]
-  );
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.2, 1]);
-  const y = useTransform(scrollYProgress, [0, 1], [20, 0]); // smooth rise
-
-  const letters = text.split("");
-
-  return (
-    <span ref={ref} className="inline-block">
-      {letters.map((letter, i) => (
-        <motion.span
-          key={i}
-          style={{
-            color,
-            opacity,
-            y,
-          }}
-          transition={{
-            delay: i * 0.03, // letter delay
-            type: "tween",
-            ease: "easeOut",
-          }}
-          className="inline-block"
-        >
-          {letter === " " ? "\u00A0" : letter}
-        </motion.span>
-      ))}
-    </span>
-  );
-};
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SplitType from "split-type";
 
 export default function About() {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Split text into characters
+    const split = new SplitType("#aboutText", { type: "chars" });
+
+    gsap.to(split.chars, {
+      color: "#ffffff", // final color
+      stagger: 1, // delay between letters
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".about-parent",
+        start: "top 20%", // when 80% in view
+        end: "bottom center",
+        scrub: true,
+        markers: false, // turn on for debugging
+      },
+    });
+  }, []);
+
   return (
-    <section id="about" className="py-20 text-white relative overflow-hidden">
+    <section
+      id="about"
+      className="py-20 text-white relative overflow-hidden about-parent"
+    >
       {/* Background glow */}
-      <div className="absolute -top-32 left-0 w-[300px] h-[300px] bg-purple-600/30 rounded-full blur-[180px]"></div>
-      <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-pink-500/20 rounded-full blur-[180px]"></div>
+      {/* <div className="absolute -top-32 left-0 w-[300px] h-[300px] bg-purple-600/30 rounded-full blur-[180px]"></div> */}
+      {/* <div className="absolute bottom-0 right-0 w-[300px] h-[300px] bg-pink-500/20 rounded-full blur-[180px]"></div> */}
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Title */}
@@ -60,40 +43,25 @@ export default function About() {
           </span>
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="flex flex-col md:flex-row w-full gap-10 items-center">
           {/* Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="flex justify-center"
-          >
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 200, damping: 15 }}
-              className="relative w-60 h-60 rounded-2xl overflow-hidden border border-purple-500/50"
-            >
+          <div className="flex justify-center">
+            <div className="relative w-60 h-60 rounded-2xl overflow-hidden border border-purple-500/50">
               <img
                 src={profile}
                 alt="About"
                 className="w-full h-full object-cover"
               />
-            </motion.div>
-          </motion.div>
-
-          {/* Scroll synced paragraphs */}
-          <div className="space-y-4">
-            <p className="text-gray-300 leading-relaxed">
-              <ScrollSyncedText text="My programming journey began with curiosity for how websites work. Over time, I discovered a passion for crafting visually stunning and user-friendly interfaces." />
-            </p>
-            <p className="text-gray-300 leading-relaxed">
-              <ScrollSyncedText text="I thrive in creating seamless user experiences, writing clean code, and staying up to date with the latest trends in modern web development." />
-            </p>
-            <p className="text-gray-300 leading-relaxed">
-              <ScrollSyncedText text="When I’m not coding, I enjoy photography, cycling, and exploring new technologies." />
-            </p>
+            </div>
           </div>
+
+          {/* Animated text */}
+          <p
+            id="aboutText"
+            className="text-gray-400 w-full text-xl text-justify font-medium"
+          >
+            I’m Khushbul Alam, a frontend developer passionate about creating visually stunning, responsive, and user-friendly web applications. With a strong foundation in React, Tailwind CSS, and modern animation libraries, I blend creativity with clean code to deliver immersive digital experiences. I believe every detail matters — from smooth transitions to intuitive layouts — and I’m committed to building web solutions that make an impact.
+          </p>
         </div>
       </div>
     </section>

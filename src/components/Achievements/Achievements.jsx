@@ -4,29 +4,22 @@ import { useRef, useEffect, useState } from "react";
 export default function Achievements() {
   const achievements = [
     {
-      img: "https://images.unsplash.com/photo-1581092334651-ddf2c2c2d76f?auto=format&fit=crop&w=900&q=80",
-      title: "Hackathon Winner",
+      img: "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754969068/FB_IMG_1754968661134_ie5fkc.jpg",
+      title: "JnU Intra University IT QUIZ COMPETITION",
       description:
-        "Won 1st place in National Hackathon 2024 with an AI-powered project.",
+        "Secured 2nd Runner-Up position in the JnU Intra-University IT Quiz Competition, demonstrating strong knowledge in technology, problem-solving, and quick thinking under pressure.",
       number: 1,
-      suffix: "st Place",
+      suffix: "2nd RUNNER-UP, ",
     },
     {
-      img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80",
-      title: "Open Source Contributions",
+      img: "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754988722/IMG_20250812_144948_jhlfr2.jpg",
+      title: "Freedom Remembrance IT Quiz Competition, JnUITS",
       description:
-        "Contributed to 50+ issues and pull requests in major open-source projects.",
+        "Achieved 1st Place in the Freedom Remembrance IT Quiz Competition organized by JnUITS, showcasing exceptional technical knowledge, accuracy.",
       number: 50,
-      suffix: "+",
-    },
-    {
-      img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
-      title: "Certificates & Courses",
-      description:
-        "Completed 20+ professional certifications in web development and design.",
-      number: 20,
-      suffix: "+",
-    },
+      suffix: "1st Place,",
+    }
+    
   ];
 
   const [counts, setCounts] = useState(achievements.map(() => 0));
@@ -113,7 +106,7 @@ export default function Achievements() {
                   whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.7, ease: "easeOut" }}
                   viewport={{ once: false, amount: 0.3 }}
-                  className=" w-full md:w-1/2 h-64 md:h-80 overflow-hidden rounded-2xl "
+                  className=" w-full md:w-1/2 overflow-hidden rounded-2xl "
                 >
                   <motion.img
                     src={ach.img}
@@ -133,17 +126,18 @@ export default function Achievements() {
                   className="w-full md:w-1/2  rounded-2xl p-6  transition-all duration-500"
                 >
                   <h3 className="text-2xl font-semibold mb-2">
+                    <span className="text-purple-400"> {ach.suffix} </span>
                     {ach.title}
                   </h3>
                   <p className="text-gray-400 text-sm mb-4">
                     {ach.description}
                   </p>
-                  <div className="text-4xl font-bold text-purple-400">
+                  {/* <div className="text-4xl font-bold text-purple-400">
                     {counts[idx]}
                     <span className="text-lg font-medium text-gray-400 ml-1">
                       {ach.suffix}
                     </span>
-                  </div>
+                  </div> */}
                 </motion.div>
               </div>
             );

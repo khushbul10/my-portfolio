@@ -1,30 +1,52 @@
 import { motion } from "framer-motion";
+import { FaJava, FaPython } from "react-icons/fa";
+import {
+  SiHtml5,
+  SiCss3,
+  SiJavascript,
+  SiReact,
+  SiNodedotjs,
+  SiExpress,
+  SiMongodb,
+  SiGit,
+  SiPostman,
+  SiTailwindcss,
+  SiCplusplus,
+} from "react-icons/si";
+import { TbBrandVscode } from "react-icons/tb"; // VS Code icon from Tabler
 
 export default function Skills() {
   const skillCategories = [
     {
       title: "Frontend",
       skills: [
-        { name: "HTML", level: 95 },
-        { name: "CSS / Tailwind CSS", level: 90 },
-        { name: "JavaScript", level: 85 },
-        { name: "React", level: 88 },
+        { name: "React", icon: SiReact },
+        { name: "CSS / Tailwind CSS", icon: SiTailwindcss },
+        { name: "JavaScript", icon: SiJavascript },
+        { name: "HTML", icon: SiHtml5 },
       ],
     },
     {
       title: "Backend",
       skills: [
-        { name: "Node.js", level: 80 },
-        { name: "Express.js", level: 78 },
-        { name: "MongoDB", level: 75 },
+        { name: "Node.js", icon: SiNodedotjs },
+        { name: "Express.js", icon: SiExpress },
+        { name: "MongoDB", icon: SiMongodb },
       ],
     },
     {
-      title: "Tools & Others",
+      title: "Tools",
       skills: [
-        { name: "Git / GitHub", level: 85 },
-        { name: "VS Code", level: 90 },
-        { name: "Postman", level: 80 },
+        { name: "Git / GitHub", icon: SiGit },
+        { name: "VS Code", icon: TbBrandVscode },
+      ],
+    },
+    {
+      title: "Others",
+      skills: [
+        { name: "Java", icon: FaJava },
+        { name: "Python", icon: FaPython },
+        { name: "C++", icon: SiCplusplus },
       ],
     },
   ];
@@ -44,7 +66,7 @@ export default function Skills() {
           initial={{ y: -20, opacity: 0 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6 }}
-          viewport={{ once: false, amount: 0.3 }} // animate every scroll into view
+          viewport={{ once: false, amount: 0.3 }}
           className="text-4xl md:text-5xl font-bold text-center mb-12"
         >
           <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
@@ -53,40 +75,36 @@ export default function Skills() {
         </motion.h2>
 
         {/* Skills Grid */}
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className="grid md:grid-cols-4 gap-10">
           {skillCategories.map((category, idx) => (
             <motion.div
               key={idx}
-              initial={{ y: 30, opacity: 0 }}
+              initial={{ y: 30}}
               whileInView={{ y: 0, opacity: 1 }}
-              exit={{ opacity: 0, y: 30 }}
-              transition={{ duration: 0.6, delay: idx * 0.2 }}
-              viewport={{ once: false, amount: 0.2 }} // trigger each scroll
-              className="bg-gray-800/40 backdrop-blur-[1px] rounded-xl p-6 shadow-lg border border-gray-700/50"
+              transition={{ duration: 0.6, delay: idx * 0.2, ease: "easeIn" }}
+              viewport={{ once: false, amount: 0.2 }}
+              className="bg-gray-800/40 backdrop-blur-[1px] rounded-xl p-6 shadow-lg border border-gray-700/50 hover:border-purple-500/50 transition"
             >
-              <h3 className="text-xl font-semibold mb-6 bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
+              <h3 className="text-center border-b-2 border-purple-500 pb-2 text-xl font-semibold mb-6 bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
                 {category.title}
               </h3>
 
-              {category.skills.map((skill, sIdx) => (
-                <div key={sIdx} className="mb-5">
-                  <div className="flex justify-between mb-1">
-                    <span className="text-gray-300">{skill.name}</span>
-                    <span className="text-gray-400 text-sm">
-                      {skill.level}%
-                    </span>
-                  </div>
-                  <div className="w-full bg-gray-700/40 rounded-full h-2 overflow-hidden">
-                    <motion.div
-                      className="bg-gradient-to-r from-purple-400 to-pink-500 h-2 rounded-full"
-                      initial={{ width: 0 }}
-                      whileInView={{ width: `${skill.level}%` }}
-                      transition={{ duration: 0.8, delay: sIdx * 0.15 }}
-                      viewport={{ once: false, amount: 0.2 }} // animate every scroll
-                    />
-                  </div>
-                </div>
-              ))}
+              <div className="grid grid-cols-1 gap-6">
+                {category.skills.map((skill, sIdx) => {
+                  const Icon = skill.icon;
+                  return (
+                    <div
+                      key={sIdx}
+                      className="flex flex-col items-center text-center group"
+                    >
+                      <Icon className="text-4xl text-purple-400 group-hover:text-pink-400 transition-colors duration-300" />
+                      <span className="mt-2 text-gray-300 text-sm">
+                        {skill.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
             </motion.div>
           ))}
         </div>

@@ -1,5 +1,10 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 export default function Projects() {
   const ref = useRef(null);
@@ -8,37 +13,51 @@ export default function Projects() {
     offset: ["start end", "end start"],
   });
 
-  // Parallax for glow orbs
   const yGlow1 = useTransform(scrollYProgress, [0, 1], [-50, 50]);
   const yGlow2 = useTransform(scrollYProgress, [0, 1], [50, -50]);
 
   const projects = [
     {
-      name: "Portfolio Website",
-      img: "https://via.placeholder.com/400x250",
-      stack: ["React", "Tailwind CSS", "Framer Motion"],
-      live: "#",
-      github: "#",
+      name: "BazaarTrack",
+      images: [
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754966558/Screenshot_15_lbbtjr.png",
+      ],
+      stack: ["react", "nodejs", "tanstack", "tailwindcss", "firebase", "framer-motion", "mongodb", "jwt"],
+      live: "https://bazaar-track-10.web.app/",
+      github: "https://github.com/khushbul10/bazaar-track-client",
       description:
-        "A sleek, fully responsive personal portfolio showcasing my work, skills, and contact details.",
+        "BazaarTrack is a daily price tracker for local markets, enabling vendors, admins, and users to track, analyze, and manage real-time fresh produce prices while maintaining transparency.",
     },
     {
-      name: "E-Commerce App",
-      img: "https://via.placeholder.com/400x250",
-      stack: ["MERN Stack", "Stripe API", "Redux"],
-      live: "#",
-      github: "#",
+      name: "Virtual Bookshelf",
+      images: [
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754965617/Screenshot_9_jnmq1v.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754965637/Screenshot_10_v0jqbe.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754965643/Screenshot_11_efl7lr.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754965655/Screenshot_13_wq6uv4.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754965661/Screenshot_14_emwo96.png",
+      ],
+      stack: ["react", "nodejs", "tailwindcss", "firebase", "framer-motion", "mongodb", "jwt"],
+      live: "https://virtual-bookshelf-d8c25.web.app/",
+      github: "https://github.com/khushbul10/virtual-bookshelf-client",
       description:
-        "A full-stack e-commerce platform with authentication, payments, and product management.",
+        "A modern, full-stack web app for book lovers. Catalog your books, write reviews, track reading progress, and join a reading community. Built with React, Tailwind CSS, Framer Motion, Node.js, Express, MongoDB, and Firebase Authentication.",
     },
     {
-      name: "Chat Application",
-      img: "https://via.placeholder.com/400x250",
-      stack: ["Node.js", "Socket.io", "Express"],
-      live: "#",
-      github: "#",
+      name: "FreeHub",
+      images: [
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754967523/Screenshot_16_ku3ckb.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754967526/Screenshot_17_xde75z.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754967528/Screenshot_18_nywoqp.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754967536/Screenshot_19_gtldzx.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754967539/Screenshot_20_ibyrwt.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754967542/Screenshot_21_zpcdbf.png",
+      ],
+      stack: ["react", "nodejs", "tailwindcss", "firebase", "framer-motion", "mongodb"],
+      live: "https://freehub-f40c6.web.app/",
+      github: "https://github.com/khushbul10/freelance-client",
       description:
-        "A real-time chat app with private messaging, group chats, and typing indicators.",
+        "FreeHub is a modern freelance task platform that helps clients find skilled freelancers for small projects, and freelancers find relevant task opportunities. Users can post tasks, browse listings, place bids, and collaborate — all in one intuitive, responsive platform.",
     },
   ];
 
@@ -48,7 +67,6 @@ export default function Projects() {
       id="projects"
       className="py-20 text-white relative overflow-hidden"
     >
-      {/* Parallax Glow Orbs */}
       <motion.div
         style={{ y: yGlow1 }}
         className="absolute -top-32 left-0 w-[300px] h-[300px] bg-purple-600/20 rounded-full blur-[180px]"
@@ -59,12 +77,11 @@ export default function Projects() {
       ></motion.div>
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        {/* Section Title */}
         <motion.h2
-          initial={{ y: 40, opacity: 0 }}
+          initial={{ y: 40 }}
           whileInView={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: false, amount: 0.2 }} // Animate every time
+          viewport={{ once: false, amount: 0.2 }}
           className="text-4xl md:text-5xl font-bold text-center mb-12"
         >
           <span className="bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
@@ -72,21 +89,15 @@ export default function Projects() {
           </span>
         </motion.h2>
 
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className="grid  gap-10">
           {projects.map((project, idx) => (
             <motion.div
               key={idx}
               initial={{ y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0.15 }} // Repeat on scroll
-              transition={{
-                duration: 0.7,
-                delay: idx * 0.1,
-                ease: "easeOut",
-              }}
+              viewport={{ once: false, amount: 0.15 }}
               whileHover={{
-                scale: 1.05,
+                scale: 1.01,
                 boxShadow: "0px 12px 40px rgba(168, 85, 247, 0.35)",
               }}
               transition={{
@@ -94,48 +105,50 @@ export default function Projects() {
                 stiffness: 150,
                 damping: 20,
               }}
-              style={{ willChange: "transform" }}
               className="bg-gray-800/40 backdrop-blur-[1px] rounded-xl overflow-hidden shadow-lg border-3 border-gray-700/50 hover:border-purple-500/50 transition-all duration-500 ease-out"
             >
-              <motion.img
-                src={project.img}
-                alt={project.name}
-                className="w-full h-48 object-cover"
-                whileHover={{ scale: 1.1 }}
-                transition={{ duration: 0.6, ease: "easeOut" }}
-              />
-              <div className="p-6">
-                <h3 className="text-xl font-semibold mb-2">{project.name}</h3>
-                <p className="text-gray-400 text-sm mb-4">{project.description}</p>
+              {/* Slider */}
+              <Swiper
+                navigation
+                pagination={{ clickable: true }}
+                modules={[Navigation, Pagination]}
+                className="relative"
+                style={{
+                  "--swiper-navigation-color": "#c084fc",
+                  "--swiper-pagination-color": "#f472b6",
+                }}
+              >
+                {project.images.map((img, imgIdx) => (
+                  <SwiperSlide key={imgIdx}>
+                    <motion.img
+                      src={img}
+                      alt={`${project.name} ${imgIdx + 1}`}
+                      className="w-full  object-cover"
+                      whileHover={{ scale: 1 }}
+                      transition={{ duration: 0.6, ease: "easeOut" }}
+                    />
+                  </SwiperSlide>
+                ))}
+              </Swiper>
 
-                {/* Tech Stack */}
+              <div className="p-6">
+                <h3 className="text-3xl font-semibold mb-2">{project.name}</h3>
+                <p className="text-gray-400 mb-4">{project.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.stack.map((tech, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs"
+                      className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-
-                {/* Links */}
                 <div className="flex justify-between">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-purple-400 hover:text-purple-300 transition"
-                  >
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" className=" text-purple-400 hover:text-purple-300 transition">
                     Live Demo →
                   </a>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-gray-400 hover:text-gray-300 transition"
-                  >
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className=" text-gray-400 hover:text-gray-300 transition">
                     GitHub Repo
                   </a>
                 </div>

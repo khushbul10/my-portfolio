@@ -10,18 +10,7 @@ import profile from "../../assets/profile.jpg";
 import resume from "../../assets/resume.pdf";
 
 export default function Hero() {
-  const [init, setInit] = useState(false);
-
-  // This useEffect will run only once to initialize the particles engine
-  useEffect(() => {
-    initParticlesEngine(async (engine) => {
-      // You can load the slim preset (smaller) or full preset
-      await loadSlim(engine);
-      // or await loadFull(engine);
-    }).then(() => {
-      setInit(true);
-    });
-  }, []);
+  
 
   const { ref, inView } = useInView({
     triggerOnce: false,
@@ -34,45 +23,15 @@ export default function Hero() {
     transition: { delay, duration: 0.7, ease: "easeOut" },
   });
 
-  // The particles options are the same as before
-  const particleOptions = {
-    background: { color: { value: "transparent" } },
-    fpsLimit: 60,
-    particles: {
-      color: { value: "#a855f7" },
-      links: {
-        enable: true,
-        color: "#ec4899",
-        distance: 150,
-        opacity: 0.4,
-      },
-      move: { enable: true, speed: 1, outModes: "out" },
-      size: { value: { min: 1, max: 3 } },
-      opacity: { value: 0.6 },
-      number: { value: 70 },
-    },
-    interactivity: {
-      events: { onHover: { enable: true, mode: "repulse" } },
-      modes: { repulse: { distance: 120 } },
-    },
-    detectRetina: true,
-  };
+  
 
   return (
     <section
       ref={ref}
       id="home"
-      className=" relative pt-20 flex flex-col-reverse md:flex-row items-center justify-center px-6 md:px-12 text-white min-h-screen overflow-hidden "
+      className="max-w-6xl mx-auto relative pt-20 md:pb-20 flex flex-col-reverse md:flex-row items-center justify-between px-6 md:px-12 text-white overflow-hidden "
     >
-      {/* Conditionally render Particles after the engine is initialized */}
-      {/* {init && (
-        <Particles
-          id="tsparticles"
-          options={particleOptions}
-          className="absolute inset-0 z-0"
-        //   className="absolute inset-0 z-0 !bg-transparent"
-        />
-      )} */}
+      
 
       {/* Left Side: Text (with z-10 to stay on top) */}
       <motion.div {...fadeUp(0)} className="text-center md:text-left z-10 max-w-lg">

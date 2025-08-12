@@ -10,6 +10,7 @@ import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer/Footer";
 import Projects from "./components/Projects/Projects";
 import Achievements from "./components/Achievements/Achievements";
+import EducationTimeline from "./components/EducationTimeline/EducationTimeline";
 
 export default function App() {
   const [init, setInit] = useState(false);
@@ -64,6 +65,7 @@ export default function App() {
         <Skills />
         <Projects></Projects>
         <Achievements></Achievements>
+        <EducationTimeline></EducationTimeline>
         <Contact />
         <Footer />
       </div>

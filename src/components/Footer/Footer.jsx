@@ -28,7 +28,7 @@ export default function Footer() {
         >
           {/* Brand Info */}
           <div>
-            <h2 className="text-2xl font-bold">MyBrand</h2>
+            <h2 className="text-2xl font-bold">Khushbul Alam</h2>
             <p className="text-gray-400 mt-3 text-sm leading-relaxed">
               Crafting smooth experiences and futuristic designs for the modern web.
             </p>
@@ -56,11 +56,11 @@ export default function Footer() {
             <h3 className="font-semibold text-lg mb-2">Follow Me</h3>
             <div className="flex gap-4 mt-3">
               {[
-                { icon: FaFacebook, link: "#" },
-                { icon: FaTwitter, link: "#" },
-                { icon: FaInstagram, link: "#" },
-                { icon: FaLinkedin, link: "#" },
-                { icon: FaGithub, link: "#" },
+                { icon: FaFacebook, link: "https://www.facebook.com/khushbulalam100/" },
+                { icon: FaTwitter, link: "https://twitter.com/khushbulalam10" },
+                { icon: FaInstagram, link: "https://www.instagram.com/khushbul.alam/" },
+                { icon: FaLinkedin, link: "https://www.linkedin.com/in/khushbul-alam10/" },
+                { icon: FaGithub, link: "https://github.com/khushbul10" },
               ].map((item, index) => (
                 <motion.a
                   key={index}

@@ -1,0 +1,71 @@
+/*
+  Place this code in a file named "Hero.css" in the same folder as your Hero.jsx component.
+*/
+
+.profile-image-container {
+  /* This is crucial for positioning the animation layers behind the image */
+  position: relative;
+  /* Ensure the container itself doesn't have a background that would hide the animation */
+  background-color: transparent;
+}
+
+/* This pseudo-element creates the animated "flame" line */
+.profile-image-container::before {
+  content: '';
+  position: absolute;
+  z-index: -1; /* Layer behind the image */
+  
+  /* Make it slightly larger than the container */
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+
+  /* The gradient for the flame effect. A seamless loop of colors. */
+  background: linear-gradient(
+    45deg,
+    #ff0000, /* red */
+    #ff7f00, /* orange */
+    #ffff00, /* yellow */
+    #ff7f00, /* orange */
+    #ff0000  /* red, to make it loop smoothly */
+  );
+  
+  background-size: 400%; /* Make the gradient larger to allow for movement */
+  border-radius: 50%; /* Match the circular shape */
+  
+  /* The animation that moves the gradient */
+  animation: animateFlame 4s linear infinite;
+}
+
+/* This pseudo-element creates the soft "glow" behind the flame */
+.profile-image-container::after {
+  content: '';
+  position: absolute;
+  z-index: -2; /* Layer behind the flame line */
+  
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+
+  background: inherit; /* Use the same gradient as ::before */
+  background-size: 400%;
+  border-radius: 50%;
+  
+  /* The blur effect is what creates the soft glow */
+  filter: blur(35px);
+  
+  animation: animateFlame 4s linear infinite;
+}
+
+/* The keyframes that define the animation */
+@keyframes animateFlame {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    /* Moves the background gradient horizontally for a full loop */
+    background-position: 400% 0;
+  }
+}
