@@ -12,6 +12,7 @@ import {
   SiPostman,
   SiTailwindcss,
   SiCplusplus,
+  SiNextdotjs,
 } from "react-icons/si";
 import { TbBrandVscode } from "react-icons/tb"; // VS Code icon from Tabler
 
@@ -20,6 +21,7 @@ export default function Skills() {
     {
       title: "Frontend",
       skills: [
+        { name: "Next.js", icon: SiNextdotjs },
         { name: "React", icon: SiReact },
         { name: "CSS / Tailwind CSS", icon: SiTailwindcss },
         { name: "JavaScript", icon: SiJavascript },

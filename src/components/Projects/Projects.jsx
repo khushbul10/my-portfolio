@@ -21,6 +21,13 @@ export default function Projects() {
       name: "BazaarTrack",
       images: [
         "https://res.cloudinary.com/di9ukzsxb/image/upload/v1754966558/Screenshot_15_lbbtjr.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223767/Screenshot_30_bo6ncn.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223778/Screenshot_33_fk4qtv.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223779/Screenshot_32_yl7ozc.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223782/Screenshot_35_umgnd0.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223784/Screenshot_36_pgiri4.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223776/Screenshot_31_ihlsjm.png",
+        "https://res.cloudinary.com/di9ukzsxb/image/upload/v1757223785/Screenshot_37_qubobh.png",
       ],
       stack: ["react", "nodejs", "tanstack", "tailwindcss", "firebase", "framer-motion", "mongodb", "jwt"],
       live: "https://bazaar-track-10.web.app/",

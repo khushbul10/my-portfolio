@@ -46,6 +46,8 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-black text-white">
+      {/* Background grid + glow */}
+      
       {/* Background particles that scroll with the page */}
       <div className="absolute inset-0 z-0">
         {init && (
@@ -59,7 +61,23 @@ export default function App() {
 
       {/* Foreground content */}
       <div className="relative z-10">
+        {/* <WelcomeIntro></WelcomeIntro> */}
         <Navbar />
+        {/* <SplitText
+          text="Hello, GSAP!"
+          className="text-2xl font-semibold text-center"
+          delay={100}
+          duration={0.6}
+          ease="power3.out"
+          splitType="chars"
+          from={{ opacity: 0, y: 40 }}
+          to={{ opacity: 1, y: 0 }}
+          threshold={0.1}
+          rootMargin="-100px"
+          textAlign="center"
+          onLetterAnimationComplete={handleAnimationComplete}
+        /> */}
+        {/* <HandwritingName></HandwritingName> */}
         <Hero />
         <About />
         <Skills />
